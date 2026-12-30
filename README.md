@@ -125,7 +125,7 @@ The API returns the predicted Remaining Useful Life in operating cycles.
 
 Example response:
 
-```json
+```bash
 {
   "predicted_RUL": 164.09,
   "unit": "cycles"
