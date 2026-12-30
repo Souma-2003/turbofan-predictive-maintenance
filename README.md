@@ -123,6 +123,25 @@ The `/predict` endpoint receives 10 engineered sensor features as JSON.
 
 The API returns the predicted Remaining Useful Life in operating cycles.
 
+## API Development
+
+The trained Machine Learning model is exposed through a REST API developed with FastAPI.
+
+### Available Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Check API availability. |
+| POST | `/predict` | Predict the Remaining Useful Life of an engine. |
+
+### Input
+
+The `/predict` endpoint receives 10 engineered sensor features as JSON.
+
+### Output
+
+The API returns the predicted Remaining Useful Life in operating cycles.
+
 Example response:
 
 ```bash
@@ -130,6 +149,9 @@ Example response:
   "predicted_RUL": 164.09,
   "unit": "cycles"
 }
+```
+
+Interactive API documentation is available through Swagger UI at `/docs`.
 
 ## Docker Deployment
 
@@ -139,8 +161,18 @@ The application is containerized using Docker to ensure a consistent and reprodu
 
 ```bash
 docker build -t turbofan-rul-api .
-docker run -d --name turbofan-rul-container -p 8000:8000 turbofan-rul-api
+```
 
+### Run the Container
+
+```bash
+docker run -d --name turbofan-rul-container -p 8000:8000 turbofan-rul-api
+```
+
+### Access the API
+
+- API: http://localhost:8000/
+- Swagger documentation: http://localhost:8000/docs
 
 ## Continuous Integration (CI)
 
@@ -164,14 +196,49 @@ This workflow helps ensure that new changes do not break the existing applicatio
 ```bash
 git clone https://github.com/Souma-2003/turbofan-predictive-maintenance.git
 cd turbofan-predictive-maintenance
+```
+
+### 2. Create a Virtual Environment
+
+```powershell
 python -m venv .venv
+```
+
+### 3. Activate the Virtual Environment
+
+```powershell
 .\.venv\Scripts\Activate.ps1
+```
+
+### 4. Install Dependencies
+
+```powershell
 pip install -r requirements.txt
+```
+
+### 5. Run the API Locally
+
+```powershell
 uvicorn turbofan_rul.api.main:app --reload --app-dir src
+```
+
+The API will be available at:
+
+http://localhost:8000/docs
+
+### 6. Run Tests
+
+Open another PowerShell terminal from the project directory and activate the virtual environment.
+
+Then execute:
+
+```powershell
 $env:PYTHONPATH="src"
 pytest -v
+```
 
-**Attention :** les commandes d'activation et de tests sont adaptées à PowerShell sous Windows.
+**Note:** The commands are adapted for Windows PowerShell.
+
 ## Project Structure
 
 ```text
@@ -192,6 +259,10 @@ turbofan-predictive-maintenance/
 ├── notebooks/
 │   └── 01_data_understanding.ipynb
 │
+├── reports/
+│   └── figures/
+│       └── architecture.png
+│
 ├── src/
 │   └── turbofan_rul/
 │       ├── api/
@@ -208,6 +279,7 @@ turbofan-predictive-maintenance/
 ├── Dockerfile
 ├── requirements.txt
 └── README.md
+```
 
 ## Technologies Used
 
